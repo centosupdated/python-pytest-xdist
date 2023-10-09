@@ -1,8 +1,8 @@
 %global pypi_name pytest-xdist
 
 Name:           python-%{pypi_name}
-Version:        3.2.1
-Release:        1%{?dist}
+Version:        3.3.1
+Release:        3%{?dist}
 Summary:        pytest plugin for distributed testing and loop-on-failing modes
 
 License:        MIT
@@ -34,7 +34,6 @@ Summary:        %{summary}
 
 %prep
 %autosetup -n %{pypi_name}-%{version} -p 1
-sed -i 's/setuptools-scm\[toml\]>=6.2.3/setuptools-scm[toml]/g' pyproject.toml
 
 %generate_buildrequires
 %pyproject_buildrequires -x testing -x psutil -x setproctitle
@@ -56,6 +55,15 @@ sed -i 's/setuptools-scm\[toml\]>=6.2.3/setuptools-scm[toml]/g' pyproject.toml
 %{python3_sitelib}/xdist/
 
 %changelog
+* Fri Jul 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 3.3.1-3
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
+
+* Wed Jun 14 2023 Python Maint <python-maint@redhat.com> - 3.3.1-2
+- Rebuilt for Python 3.12
+
+* Fri May 19 2023 Scott Talbert <swt@techie.net> - 3.3.1-1
+- Update to new upstream release 3.3.1 (#2203558)
+
 * Wed Apr 26 2023 Scott Talbert <swt@techie.net> - 3.2.1-1
 - Update to new upstream release 3.2.1 (#2177575)
 
